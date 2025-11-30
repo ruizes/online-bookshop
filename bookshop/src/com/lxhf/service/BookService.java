@@ -37,4 +37,8 @@ public interface BookService {
 
 	public Page findPageBookByPress(String relatedField, Integer current);
 
+	// 多条件组合搜索图书
+	public Page findPageBookByCondition(Integer categoryid, Float minPrice, Float maxPrice,
+			String startPublishTime, String endPublishTime, Integer current);
+
 }

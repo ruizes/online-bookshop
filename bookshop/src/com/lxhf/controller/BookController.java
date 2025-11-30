@@ -246,16 +246,35 @@ public class BookController {
 		default:
 			break;
 		}
-		
-		
+
+
 		List<Category> categorys = categoryService.findCategoryAll();
 		model.addAttribute("categorys", categorys);
-		
+
 		model.addAttribute("relatedField", relatedField);
 		model.addAttribute("field", field);
 		if(manager != null){
 			return "manager/showBooks";
 		}
+		return "searchPage";
+	}
+
+	@RequestMapping("searchByCondition")
+	public String searchBookByCondition(Integer categoryId, Double minPrice, Double maxPrice, String startPublishTime, String endPublishTime, Integer current, Model model){
+		if (current == null) {
+			current = 1;
+		}
+		Page page = bookService.findPageBookByCondition(categoryId, minPrice, maxPrice, startPublishTime, endPublishTime, current);
+		model.addAttribute("page", page);
+		model.addAttribute("categoryId", categoryId);
+		model.addAttribute("minPrice", minPrice);
+		model.addAttribute("maxPrice", maxPrice);
+		model.addAttribute("startPublishTime", startPublishTime);
+		model.addAttribute("endPublishTime", endPublishTime);
+
+		List<Category> categorys = categoryService.findCategoryAll();
+		model.addAttribute("categorys", categorys);
+
 		return "searchPage";
 	}
 	

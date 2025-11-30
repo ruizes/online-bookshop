@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lxhf.mapper.BorrowMapper">
+    <!-- 借阅图书 -->
+    <insert id="borrowBook" parameterType="com.lxhf.bean.Borrow">
+        INSERT INTO borrow (bookid, customerid, borrowtime, returntime, status)
+        VALUES (#{bookid}, #{customerid}, #{borrowtime}, #{returntime}, #{status})
+    </insert>
+
+    <!-- 归还图书 -->
+    <update id="returnBook" parameterType="com.lxhf.bean.Borrow">
+        UPDATE borrow SET actualreturntime = #{actualreturntime}, status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据用户ID查询借阅记录 -->
+    <select id="findBorrowsByCustomerId" parameterType="int" resultType="com.lxhf.bean.Borrow">
+        SELECT * FROM borrow WHERE customerid = #{customerid} ORDER BY borrowtime DESC
+    </select>
+
+    <!-- 查询所有借阅记录（管理员用） -->
+    <select id="findAllBorrows" resultType="com.lxhf.bean.Borrow">
+        SELECT * FROM borrow ORDER BY borrowtime DESC
+    </select>
+
+    <!-- 根据ID查询借阅记录 -->
+    <select id="findBorrowById" parameterType="int" resultType="com.lxhf.bean.Borrow">
+        SELECT * FROM borrow WHERE id = #{id}
+    </select>
+
+    <!-- 更新借阅记录状态 -->
+    <update id="updateBorrowStatus" parameterType="com.lxhf.bean.Borrow">
+        UPDATE borrow SET status = #{status} WHERE id = #{id}
+    </update>
+</mapper>

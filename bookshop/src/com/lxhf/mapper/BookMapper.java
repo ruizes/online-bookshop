@@ -62,4 +62,17 @@ public interface BookMapper {
 
 	public List<Book> findPageBookByPress(@Param("press")String press, @Param("current") Integer current,
 			@Param("size") Integer size);
+
+	// 多条件组合搜索图书
+	public List<Book> findPageBookByCondition(@Param("categoryid") Integer categoryid,
+			@Param("minPrice") Float minPrice, @Param("maxPrice") Float maxPrice,
+			@Param("startPublishTime") String startPublishTime,
+			@Param("endPublishTime") String endPublishTime,
+			@Param("current") Integer current, @Param("size") Integer size);
+
+	// 获取多条件组合搜索的图书数量
+	public int getConditionCount(@Param("categoryid") Integer categoryid,
+			@Param("minPrice") Float minPrice, @Param("maxPrice") Float maxPrice,
+			@Param("startPublishTime") String startPublishTime,
+			@Param("endPublishTime") String endPublishTime);
 }
