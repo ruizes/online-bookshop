@@ -245,5 +245,52 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		FROM book LEFT JOIN category ON book.categoryid = category.id 
 		where book.press=#{press} and book.status=1
 	</select>
-	
+
+	<!-- 多条件组合搜索图书 -->
+	<select id="findPageBookByCondition" resultMap="bookCategoryResultMap">
+		SELECT 
+		book.*,
+		category.id cid, category.name cname, category.description cdescription
+		FROM book LEFT JOIN category ON book.categoryid = category.id 
+		WHERE book.status = 1
+		<if test="categoryid != null and categoryid != 0">
+			AND book.categoryid = #{categoryid}
+		</if>
+		<if test="minPrice != null">
+			AND book.currprice >= #{minPrice}
+		</if>
+		<if test="maxPrice != null">
+			AND book.currprice <= #{maxPrice}
+		</if>
+		<if test="startPublishTime != null and startPublishTime != ''">
+			AND book.publishtime >= #{startPublishTime}
+		</if>
+		<if test="endPublishTime != null and endPublishTime != ''">
+			AND book.publishtime <= #{endPublishTime}
+		</if>
+		LIMIT #{current}, #{size}
+	</select>
+
+	<!-- 获取多条件组合搜索的图书数量 -->
+	<select id="getConditionCount" resultType="int">
+		SELECT count(*)
+		FROM book LEFT JOIN category ON book.categoryid = category.id 
+		WHERE book.status = 1
+		<if test="categoryid != null and categoryid != 0">
+			AND book.categoryid = #{categoryid}
+		</if>
+		<if test="minPrice != null">
+			AND book.currprice >= #{minPrice}
+		</if>
+		<if test="maxPrice != null">
+			AND book.currprice <= #{maxPrice}
+		</if>
+		<if test="startPublishTime != null and startPublishTime != ''">
+			AND book.publishtime >= #{startPublishTime}
+		</if>
+		<if test="endPublishTime != null and endPublishTime != ''">
+			AND book.publishtime <= #{endPublishTime}
+		</if>
+	</select>
+
 </mapper>

@@ -167,4 +167,18 @@ public class BookServiceImpl implements BookService {
 
 		return page;
 	}
+
+	@Override
+	public Page findPageBookByCondition(Integer categoryid, Float minPrice, Float maxPrice,
+			String startPublishTime, String endPublishTime, Integer current) {
+		int conditionCount = bookMapper.getConditionCount(categoryid, minPrice, maxPrice, startPublishTime, endPublishTime);
+		int totalPage = conditionCount % Constants.PAGESIZE == 0 ? conditionCount / Constants.PAGESIZE
+				: conditionCount / Constants.PAGESIZE + 1;
+
+		List<Book> books = bookMapper.findPageBookByCondition(categoryid, minPrice, maxPrice, startPublishTime, endPublishTime,
+				(current - 1) * Constants.PAGESIZE, Constants.PAGESIZE);
+		Page page = new Page(totalPage, books);
+
+		return page;
+	}
 }
