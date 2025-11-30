@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lxhf.mapper.BorrowMapper">
+
+    <!-- 添加借阅记录 -->
+    <insert id="insertBorrow" parameterType="com.lxhf.bean.Borrow" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO borrow (bookid, customerid, returntime)
+        VALUES (#{bookid}, #{customerid}, #{returntime})
+    </insert>
+
+    <!-- 根据ID查询借阅记录 -->
+    <select id="selectBorrowById" parameterType="int" resultType="com.lxhf.bean.Borrow">
+        SELECT * FROM borrow WHERE id = #{id}
+    </select>
+
+    <!-- 根据用户ID查询借阅记录 -->
+    <select id="selectBorrowByCustomerId" parameterType="int" resultType="com.lxhf.bean.Borrow">
+        SELECT * FROM borrow WHERE customerid = #{customerid}
+    </select>
+
+    <!-- 查询所有借阅记录 -->
+    <select id="selectAllBorrow" resultType="com.lxhf.bean.Borrow">
+        SELECT * FROM borrow
+    </select>
+
+    <!-- 更新借阅记录 -->
+    <update id="updateBorrow" parameterType="com.lxhf.bean.Borrow">
+        UPDATE borrow SET
+        bookid = #{bookid},
+        customerid = #{customerid},
+        borrowtime = #{borrowtime},
+        returntime = #{returntime},
+        actualreturntime = #{actualreturntime},
+        status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID删除借阅记录 -->
+    <delete id="deleteBorrowById" parameterType="int">
+        DELETE FROM borrow WHERE id = #{id}
+    </delete>
+
+    <!-- 根据图书ID查询借阅记录 -->
+    <select id="selectBorrowByBookId" parameterType="int" resultType="com.lxhf.bean.Borrow">
+        SELECT * FROM borrow WHERE bookid = #{bookid}
+    </select>
+
+</mapper>

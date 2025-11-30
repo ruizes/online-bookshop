@@ -26,7 +26,7 @@ public class Car {
 	public float getTotalMoney() {
 		this.totalMoney = 0;
 		for (CarItem carItem : carItems) {
-			//µÃµ½Ã¿Ò»Ïî¶ÔÏó
+			// è·å–æ¯ä¸€é¡¹é‡‘é¢
 			totalMoney += carItem.getMoney();
 		}
 		
